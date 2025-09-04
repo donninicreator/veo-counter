@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contatore Veo • Matteo</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    body{font-family: system-ui, -apple-system, Roboto, 'Segoe UI', sans-serif; margin:0; background:#f6f7fb; color:#111}
+    header{background:#fff;padding:14px 16px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+    main{max-width:720px;margin:20px auto;padding:16px}
+    h1{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+    .card{background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:stretch}
+    button.btn{padding:10px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .count{font-size:20px;margin-top:8px;text-align:center}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .small{font-size:13px;padding:8px 10px}
+    footer{text-align:center;color:#666;margin:30px 0 10px;font-size:13px}
+  </style>
+</head>
+<body>
+  <header><h1>Contatore Veo • Oggi</h1></header>
+  <main>
+    <section class="card">
+      <div>Registra quanti stick <strong>veo™</strong> hai fumato oggi cliccando i pulsanti.</div>
+      <div class="grid" id="grid"></div>
+      <div class="controls">
+        <button id="resetMidnight" class="small btn">Forza reset giornaliero</button>
+        <button id="exportBtn" class="small btn">Esporta dati</button>
+        <button id="importBtn" class="small btn">Importa dati</button>
+        <input id="importFile" type="file" accept=".json" style="display:none">
+      </div>
+      <div style="margin-top:10px;color:#444;font-size:14px">
+        Totale oggi: <span id="total">0</span>
+      </div>
+    </section>
+    <footer>Salvataggio locale • Reset automatico a mezzanotte</footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  </script>
+</body>
+</html>
